@@ -50,6 +50,9 @@ export default abstract class Board {
 
     get fullNotation() { return this._fullNotation; }
 
+    // Whether the board has 3x3 box regions (as in Sudoku). Game modes without them (e.g. KenKen) override this.
+    get hasBoxes(): boolean { return true; }
+
     get complete() {
         return this._complete;
     }

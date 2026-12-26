@@ -62,7 +62,7 @@ export class ClassicBoard extends Board {
             this.units.push(row);
         }
 
-        for (let boxX = 0; boxX < this._nSquares; boxX += 3) {
+        for (let boxX = 0; this.hasBoxes && boxX < this._nSquares; boxX += 3) {
             for (let boxY = 0; boxY < this._nSquares; boxY += 3) {
                 const box = new Set<Cell>();
                 for (let dX = 0; dX < 3; dX++) {
@@ -123,7 +123,7 @@ export class ClassicBoard extends Board {
             });
         }
 
-        if ([...center.box].every(cell => cell.value !== 0)) {
+        if (this.hasBoxes && [...center.box].every(cell => cell.value !== 0)) {
             this.animations.push({
                 type: 'box',
                 startTime: null,

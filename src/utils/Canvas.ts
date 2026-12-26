@@ -619,12 +619,14 @@ export abstract class Canvas<BoardType extends Board> {
                 this.ctx.fillRect(cell.screenPosition.x, cell.screenPosition.y, this.squareSize, this.squareSize);
 
                 //Right border
-                this.ctx.fillStyle = `rgba(${x % 3 === 2 ? themes[this.theme].boxBorderColorRGBA : themes[this.theme].cellBorderColorRGBA}, ${cell.animationGamma})`;
-                this.ctx.fillRect(cell.screenPosition.x + this.squareSize, cell.screenPosition.y, x % 3 === 2 ? boxBorderWidth : Canvas.CELL_BORDER_WIDTH, this.squareSize);
+                const rightIsBoxBorder = this.game.hasBoxes ? x % 3 === 2 : x === this.game.nSquares - 1;
+                this.ctx.fillStyle = `rgba(${rightIsBoxBorder ? themes[this.theme].boxBorderColorRGBA : themes[this.theme].cellBorderColorRGBA}, ${cell.animationGamma})`;
+                this.ctx.fillRect(cell.screenPosition.x + this.squareSize, cell.screenPosition.y, rightIsBoxBorder ? boxBorderWidth : Canvas.CELL_BORDER_WIDTH, this.squareSize);
 
                 //Bottom border
-                this.ctx.fillStyle = `rgba(${y % 3 === 2 ? themes[this.theme].boxBorderColorRGBA : themes[this.theme].cellBorderColorRGBA}, ${cell.animationGamma})`;
-                this.ctx.fillRect(cell.screenPosition.x, cell.screenPosition.y + this.squareSize, this.squareSize, y % 3 === 2 ? boxBorderWidth : Canvas.CELL_BORDER_WIDTH);
+                const bottomIsBoxBorder = this.game.hasBoxes ? y % 3 === 2 : y === this.game.nSquares - 1;
+                this.ctx.fillStyle = `rgba(${bottomIsBoxBorder ? themes[this.theme].boxBorderColorRGBA : themes[this.theme].cellBorderColorRGBA}, ${cell.animationGamma})`;
+                this.ctx.fillRect(cell.screenPosition.x, cell.screenPosition.y + this.squareSize, this.squareSize, bottomIsBoxBorder ? boxBorderWidth : Canvas.CELL_BORDER_WIDTH);
             }
         }
     }
@@ -648,14 +650,17 @@ export abstract class Canvas<BoardType extends Board> {
             this.ctx.fillStyle = themes[this.theme].boxBorderColor;
             this.ctx.fillRect(lateralMargin, lateralMargin, boxBorderWidth, this.ctx.canvas.height - lateralMargin);
             this.ctx.fillRect(lateralMargin, lateralMargin, this.ctx.canvas.width - lateralMargin, boxBorderWidth);
-            for (let i = 2; i < this.game.nSquares; i += 3) {
+            // Without boxes, only the outer right and bottom borders remain
+            const borderStart = this.game.hasBoxes ? 2 : this.game.nSquares - 1;
+            const borderStep = this.game.hasBoxes ? 3 : this.game.nSquares;
+            for (let i = borderStart; i < this.game.nSquares; i += borderStep) {
                 const cell = this.game.get({ x: i, y: i });
                 if (cell) {
                     this.ctx.fillRect(cell.screenPosition.x + this.squareSize, lateralMargin, boxBorderWidth, this.ctx.canvas.height - lateralMargin);
                     this.ctx.fillRect(lateralMargin, cell.screenPosition.y + this.squareSize, this.ctx.canvas.width - lateralMargin, boxBorderWidth);
                 }
             }
-        } else if (this.game.settings.highContrastGrid) {
+        } else if (this.game.hasBoxes && this.game.settings.highContrastGrid) {
             this.ctx.fillStyle = 'white';
             for (let i = 2; i < this.game.nSquares - 1; i += 3) {
                 const cell = this.game.get({ x: i, y: i });
@@ -703,7 +708,7 @@ export abstract class Canvas<BoardType extends Board> {
         if (!this.ctx || !this.game) return;
 
         const boxBorderWidth = this.ctx.canvas.width * this.boxBorderWidthFactor;
-        const numberOfBoxBorders = (Math.floor(this.game.nSquares / 3) + 1);
+        const numberOfBoxBorders = this.game.hasBoxes ? Math.floor(this.game.nSquares / 3) + 1 : 2; // Without boxes, only the two outer borders are thick
         const numberOfCellBorders = this.game.nSquares + 1 - numberOfBoxBorders;
         const totalBorderThickness = numberOfBoxBorders * boxBorderWidth + numberOfCellBorders * Canvas.CELL_BORDER_WIDTH;
         this.squareSize = Math.floor((this.ctx.canvas.width - totalBorderThickness) / (this.game.nSquares + this.topAndLeftMarginFactor));
@@ -720,7 +725,7 @@ export abstract class Canvas<BoardType extends Board> {
             newCellPositions.push(pos);
             newValuePositions.push(pos + this.squareSize / 2);
             pos += this.squareSize + Canvas.CELL_BORDER_WIDTH;
-            if ((i + 1) % 3 === 0) pos += boxBorderWidth - Canvas.CELL_BORDER_WIDTH;
+            if (this.game.hasBoxes && (i + 1) % 3 === 0) pos += boxBorderWidth - Canvas.CELL_BORDER_WIDTH;
         }
 
         for (const cell of this.game.allCells) {

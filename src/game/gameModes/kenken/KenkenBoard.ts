@@ -13,6 +13,9 @@ export class KenkenBoard extends ClassicBoard {
         this._solution = data.solution.join('');
     }
 
+    // KenKen has no 3x3 box regions: cells only see their row and column
+    get hasBoxes(): boolean { return false; }
+
     get calculatorValue(): number {
         // Not implemented because the calculator doesn't apply for KenKen
         return 0;
@@ -86,10 +89,6 @@ export class KenkenBoard extends ClassicBoard {
                 cell.kenkenCage = newCage;
             }
             this.cages.push(newCage);
-        }
-
-        for (const cell of this.allCells) {
-            if (cell.cage) cell.visibleCells = cell.visibleCells.union(cell.cage.members).difference(new Set([cell]));
         }
 
         for (const cage of this.cages) this.solveLastInCage(cage);
