@@ -21,6 +21,7 @@ export class KillerCanvas extends Canvas<KillerBoard> {
         this.notePaddingLeftFactor = 0.28;
         this.notePaddingTopFactor = 0.34;
         this.notePaddingBottomFactor = 0.22;
+        this.noteSizeFactor = 0.16;
     }
 
     protected renderCagesAndCageValues() {

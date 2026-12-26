@@ -85,6 +85,7 @@ export class KenkenBoard extends ClassicBoard {
                 newCage.members.add(cell);
                 cell.kenkenCage = newCage;
             }
+            this.cages.push(newCage);
         }
 
         for (const cell of this.allCells) {
@@ -114,7 +115,7 @@ export class KenkenBoard extends ClassicBoard {
                     if (values.length === 2 && Math.abs(values[0] - values[1]) !== cage.target) hasError = true;
                     break;
                 case '/':
-                    if (values.length === 2 && (((values[0] / values[1]) === cage.target) || ((values[1] / values[0]) === cage.target))) hasError = true;
+                    if (values.length === 2 && (values[0] / values[1]) !== cage.target && (values[1] / values[0]) !== cage.target) hasError = true;
                     break;
             }
 

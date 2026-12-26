@@ -1,5 +1,5 @@
 import { Canvas } from '../../../utils/Canvas';
-import { ScreenCoordinates, KenkenCage } from '../../../utils/Cell';
+import { Cell, ScreenCoordinates, KenkenCage } from '../../../utils/Cell';
 import { AccentColor, Colors } from '../../../utils/Colors';
 import { themes } from '../../Themes';
 import { KenkenBoard } from './KenkenBoard';
@@ -21,6 +21,20 @@ export class KenkenCanvas extends Canvas<KenkenBoard> {
         this.notePaddingLeftFactor = 0.28;
         this.notePaddingTopFactor = 0.34;
         this.notePaddingBottomFactor = 0.22;
+        this.noteSizeFactor = 0.16;
+    }
+
+    private static readonly CLUE_SIZE_FACTOR = 0.15;
+
+    // The clue is drawn in the first cell of the cage in reading order, which is also the first member
+    // of the cage's set (cells are added in row-major order).
+    private static isClueCell(cell: Cell) {
+        return !!cell.kenkenCage && cell.kenkenCage.members.values().next().value === cell;
+    }
+
+    private clueHShift(cell: Cell) {
+        if (!cell.kenkenCage || !KenkenCanvas.isClueCell(cell)) return 0;
+        return Math.ceil(Canvas.kenkenClueWidth(cell.kenkenCage.target, this.squareSize * KenkenCanvas.CLUE_SIZE_FACTOR) + this.squareSize * 0.05);
     }
 
     protected renderCagesAndCageValues() {
@@ -145,7 +159,7 @@ export class KenkenCanvas extends Canvas<KenkenBoard> {
                 const cell = this.game.get({ x, y });
                 if (!cell || !cell.kenkenCage) continue;
 
-                const hShift = cell.cageSum > 9 ? Math.ceil(this.squareSize * 0.28) : (cell.cageSum > 0 ? Math.ceil(this.squareSize * 0.15) : 0);
+                const hShift = this.clueHShift(cell);
 
                 const left = cageLinePositions[x * 2];
                 const right = cageLinePositions[x * 2 + 1];
@@ -219,7 +233,7 @@ export class KenkenCanvas extends Canvas<KenkenBoard> {
                 const cell = this.game.get({ x, y });
                 if (!cell || !cell.kenkenCage) continue;
 
-                const vShift = cell.cageSum! > 0 ? Math.ceil(this.squareSize * 0.20) : 0;
+                const vShift = KenkenCanvas.isClueCell(cell) ? Math.ceil(this.squareSize * 0.20) : 0;
 
                 const top = cageLinePositions[y * 2];
                 const bottom = cageLinePositions[y * 2 + 1];
@@ -294,7 +308,7 @@ export class KenkenCanvas extends Canvas<KenkenBoard> {
         });
 
         for (const cell of this.game.allCells) {
-            if (cell.kenkenCage && cell.cageSum > 0) KenkenCanvas.drawSVGNumber(this.cagesCtx, cell.cageSum, cell.screenPosition.x + this.cagePadding, cell.screenPosition.y + this.cagePadding + this.squareSize * 0.08, this.squareSize * 0.15, 'right', 'center', null);
+            if (cell.kenkenCage && KenkenCanvas.isClueCell(cell)) KenkenCanvas.drawSVGKenkenClue(this.cagesCtx, cell.kenkenCage.target, cell.kenkenCage.operator, cell.screenPosition.x + this.cagePadding, cell.screenPosition.y + this.cagePadding + this.squareSize * 0.08, this.squareSize * KenkenCanvas.CLUE_SIZE_FACTOR);
         }
     }
 
