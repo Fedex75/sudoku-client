@@ -19,6 +19,7 @@ type Recommendations = {
         sudokuX: DifficultyName;
         sandwich: DifficultyName;
         thermo: DifficultyName;
+        kenken: DifficultyName;
     };
 };
 
@@ -32,7 +33,8 @@ const defaultRecommendations: Recommendations = {
         killer: 'easy',
         sudokuX: 'easy',
         sandwich: 'easy',
-        thermo: 'easy'
+        thermo: 'easy',
+        kenken: 'easy'
     }
 };
 
@@ -89,14 +91,20 @@ class GameHandler {
     }
 
     createNewGame(mode?: GameModeName, difficulty?: DifficultyName): Board | undefined {
+        console.log(mode, difficulty);
+
         if (!mode) {
             mode = this.recommendations.newGame.mode;
             difficulty = this.recommendations.newGame.difficulty;
+            console.log('Set difficulty to', difficulty);
         }
 
         if (!mode) return;
 
-        if (!difficulty) difficulty = this.recommendations.perMode[mode];
+        if (!difficulty) {
+            difficulty = this.recommendations.perMode[mode];
+            console.log('Set difficulty to', difficulty);
+        }
         if (!difficulty) return;
 
         if (!this.missions[mode]) return;

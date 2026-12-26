@@ -1,4 +1,4 @@
-export type GameModeName = 'classic' | 'killer' | 'sandwich' | 'sudokuX' | 'thermo';
+export type GameModeName = 'classic' | 'killer' | 'sandwich' | 'sudokuX' | 'thermo' | 'kenken';
 export type DifficultyName = 'easy' | 'medium' | 'hard' | 'expert' | 'evil' | 'unrated';
 
 export const difficulties: Record<GameModeName, DifficultyName[]> = {
@@ -6,10 +6,11 @@ export const difficulties: Record<GameModeName, DifficultyName[]> = {
     'killer': ['easy', 'medium', 'hard', 'expert'],
     'sudokuX': ['easy', 'medium', 'hard', 'expert'],
     'sandwich': ['easy', 'medium', 'hard', 'expert'],
-    'thermo': ['easy', 'medium', 'hard', 'expert']
+    'thermo': ['easy', 'medium', 'hard', 'expert'],
+    'kenken': ['easy', 'medium', 'hard']
 };
 
-export type GameModeIdentifier = 'c' | 'k' | 'x' | 'w' | 't';
+export type GameModeIdentifier = 'c' | 'k' | 'x' | 'w' | 't' | 'e';
 
 export function getMode(from: GameModeIdentifier): GameModeName {
     switch (from) {
@@ -23,6 +24,8 @@ export function getMode(from: GameModeIdentifier): GameModeName {
             return 'sandwich';
         case 't':
             return 'thermo';
+        case 'e':
+            return 'kenken';
     }
 }
 

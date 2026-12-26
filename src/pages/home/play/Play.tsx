@@ -13,7 +13,7 @@ type Props = {
     requestNewGame: (newGame: Board) => void;
 };
 
-const gameModeOrder: GameModeName[] = ['sandwich', 'sudokuX', 'classic', 'killer', 'thermo'];
+const gameModeOrder: GameModeName[] = ['sandwich', 'sudokuX', 'classic', 'killer', 'thermo', 'kenken'];
 
 export default function Play({ requestNewGame }: Props) {
     const { accentColor } = useContext(AccentColorContext);
@@ -89,13 +89,26 @@ export default function Play({ requestNewGame }: Props) {
         return canvas;
     }, []);
 
+    const kenkenCanvas = useMemo(() => {
+        const newKenkenBoard = BoardFactory('kenken', { id: 'eu0', mission: '3 1.3:1.1. 123231312 001231234 +3-2*6-2+2' });
+        newKenkenBoard.get({ x: 1, y: 0 })!.value = 2;
+        newKenkenBoard.get({ x: 0, y: 1 })!.value = 2;
+        newKenkenBoard.get({ x: 0, y: 2 })!.value = 3;
+        newKenkenBoard.get({ x: 2, y: 2 })!.value = 2;
+        const canvas = CanvasFactory('kenken', 'darkBlue', true, 0);
+        canvas.game = newKenkenBoard;
+        canvas.theme = 'light';
+        return canvas;
+    }, []);
+
     useEffect(() => {
         classicCanvas.accentColor = accentColor;
         killerCanvas.accentColor = accentColor;
         sudokuXCanvas.accentColor = accentColor;
         sandwichCanvas.accentColor = accentColor;
         thermoCanvas.accentColor = accentColor;
-    }, [accentColor, classicCanvas, killerCanvas, sudokuXCanvas, sandwichCanvas, thermoCanvas]);
+        kenkenCanvas.accentColor = accentColor;
+    }, [accentColor, classicCanvas, killerCanvas, sudokuXCanvas, sandwichCanvas, thermoCanvas, kenkenCanvas]);
 
     function scrollToIndex(index: number) {
         if (!carouselRef.current) return;
@@ -103,7 +116,6 @@ export default function Play({ requestNewGame }: Props) {
         const items = carousel.querySelectorAll('.home__gameMode');
         const carouselRect = carousel.getBoundingClientRect();
         const carouselCenter = carouselRect.left + carouselRect.width / 2;
-
 
         const itemRect = items[index].getBoundingClientRect();
         const itemCenter = itemRect.left + itemRect.width / 2;
@@ -195,14 +207,18 @@ export default function Play({ requestNewGame }: Props) {
                             <div className='home__gameMode__name'>{t('gameModes.thermo')}</div>
                         </div>
                     </div>
+                    <div className='home__carousel__item-wrapper'>
+                        <div className={`home__gameMode ${snappedIndex === 5 ? 'snapped' : ''}`} onClick={() => { handleGameModeClick('kenken', 5); }}>
+                            <Canvas paused={false} canvasHandler={kenkenCanvas} />
+                            <div className='home__gameMode__name'>{t('gameModes.kenken')}</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className='home__carousel-dots'>
-                    <div className={`home__carousel-dots__dot ${snappedIndex === 0 ? 'selected' : ''}`}></div>
-                    <div className={`home__carousel-dots__dot ${snappedIndex === 1 ? 'selected' : ''}`}></div>
-                    <div className={`home__carousel-dots__dot ${snappedIndex === 2 ? 'selected' : ''}`}></div>
-                    <div className={`home__carousel-dots__dot ${snappedIndex === 3 ? 'selected' : ''}`}></div>
-                    <div className={`home__carousel-dots__dot ${snappedIndex === 4 ? 'selected' : ''}`}></div>
+                    {gameModeOrder.map((_, index) =>
+                        <div key={index} className={`home__carousel-dots__dot ${snappedIndex === index ? 'selected' : ''}`}></div>
+                    )}
                 </div>
             </div>
         </div>

@@ -22,3 +22,8 @@ src/generatedGitInfo.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# raw scraped data used to generate src/data/missions.json entries -- kept
+# locally as a cache so the export script can be re-run without re-scraping,
+# but not worth tracking in git
+/scripts/puzzles

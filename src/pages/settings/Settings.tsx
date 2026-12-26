@@ -135,6 +135,7 @@ function ErrorsSettings() {
                     <SettingsItem title={t('settings.sudokuXShowDiagonalErrors')} onChange={v => { updateSettings({ sudokuXShowDiagonalErrors: v }); }} value={settings.showErrors && settings.showLogicErrors && settings.sudokuXShowDiagonals && settings.sudokuXShowDiagonalErrors} disabled={!settings.showErrors || !settings.sudokuXShowDiagonals || !settings.showLogicErrors} />
                     <SettingsItem title={t('settings.sandwichShowSumErrors')} onChange={v => { updateSettings({ sandwichShowSumErrors: v }); }} value={settings.showErrors && settings.showLogicErrors && settings.sandwichShowSumErrors} disabled={!settings.showErrors || !settings.showLogicErrors} />
                     <SettingsItem title={t('settings.thermoShowThermometerErrors')} onChange={v => { updateSettings({ thermoShowThermometerErrors: v }); }} value={settings.showErrors && settings.showLogicErrors && settings.thermoShowThermometerErrors} disabled={!settings.showErrors || !settings.showLogicErrors} />
+                    <SettingsItem title={t('settings.kenkenShowCageErrors')} onChange={v => { updateSettings({ kenkenShowCageErrors: v }); }} value={settings.showErrors && settings.showLogicErrors && settings.kenkenShowCageErrors} disabled={!settings.showErrors || !settings.showLogicErrors} />
                 </div>
             </SectionContent>
         </Section>
@@ -172,6 +173,7 @@ function AdvancedSettings() {
                 <div className="settings__list" style={{ marginBottom: 0 }}>
                     <SettingsItem title={t('settings.killerAutoSolveLastInCage')} onChange={v => { updateSettings({ killerAutoSolveLastInCage: v }); }} value={settings.killerAutoSolveLastInCage} />
                     <SettingsItem title={t('settings.sandwichAutoSolveLastInSum')} onChange={v => { updateSettings({ sandwichAutoSolveLastInSum: v }); }} value={settings.sandwichAutoSolveLastInSum} />
+                    <SettingsItem title={t('settings.kenkenAutoSolveLastInSum')} onChange={v => { updateSettings({ kenkenAutoSolveLastInCage: v }); }} value={settings.kenkenAutoSolveLastInCage} />
                 </div>
             </SectionContent>
         </Section>

@@ -40,6 +40,7 @@ export type Settings = {
     sudokuXShowDiagonalErrors: boolean,
     sandwichShowSumErrors: boolean,
     thermoShowThermometerErrors: boolean,
+    kenkenShowCageErrors: boolean,
 
     // --- Advanced ---
     advancedHighlight: boolean,
@@ -49,6 +50,7 @@ export type Settings = {
     // OTHER GAME MODES
     killerAutoSolveLastInCage: boolean,
     sandwichAutoSolveLastInSum: boolean,
+    kenkenAutoSolveLastInCage: boolean,
 
     // General
     language: Language;
@@ -88,6 +90,7 @@ export const defaultSettings: Settings = {
     sudokuXShowDiagonalErrors: true,
     sandwichShowSumErrors: true,
     thermoShowThermometerErrors: true,
+    kenkenShowCageErrors: true,
 
     // --- Advanced ---
     advancedHighlight: false,
@@ -97,6 +100,7 @@ export const defaultSettings: Settings = {
     // OTHER GAME MODES
     killerAutoSolveLastInCage: false,
     sandwichAutoSolveLastInSum: false,
+    kenkenAutoSolveLastInCage: false,
 
     // General
     language: 'auto'

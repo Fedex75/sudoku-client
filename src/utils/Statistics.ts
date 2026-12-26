@@ -172,7 +172,8 @@ export const defaultStatistics: Statistics<GameModeName, DifficultyName> = {
             count: 0,
             best: 0
         }
-    }
+    },
+    kenken: {}
 };
 
 export const convertMillisecondsToHMS = (time: number) => {

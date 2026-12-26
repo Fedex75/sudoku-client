@@ -1,4 +1,5 @@
 import { ColorName, colorNames, colorNamesShortened } from './Colors';
+import { KenkenOperator } from './Decoder';
 
 export type ScreenCoordinates = {
     x: number,
@@ -13,6 +14,13 @@ export type Thermometer = {
 export type KillerCage = {
     members: Set<Cell>;
     sum: number,
+    error: boolean;
+};
+
+export type KenkenCage = {
+    members: Set<Cell>;
+    operator: KenkenOperator;
+    target: number,
     error: boolean;
 };
 
@@ -95,6 +103,9 @@ export class Cell {
 
     // Thermo
     public thermometer: Thermometer | null = null;
+
+    // KenKen
+    public kenkenCage: KenkenCage | null = null;
 
     // Cache
     private stringRepresentation: string = '';

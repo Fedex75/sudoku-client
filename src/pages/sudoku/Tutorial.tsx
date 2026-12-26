@@ -36,12 +36,14 @@ export function Tutorial({ gameMode, quitTutorial }: TutorialProps) {
         killer: 6,
         sudokuX: 5,
         sandwich: 5,
-        thermo: 6
+        thermo: 6,
+        kenken: 0,
     };
 
     const tutorial = useMemo(() => {
         let game: TutorialStep | null = null;
         switch (gameMode) {
+            case 'kenken':
             case 'classic':
                 game = {
                     board: BoardFactory('classic', { id: 'cu0', mission: '9 (3:87%6:4.29:9:2.54(1.6!9!5%17:4:35$3;6' }),
