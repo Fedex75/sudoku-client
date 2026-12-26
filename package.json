@@ -47,6 +47,7 @@
     },
     "scripts": {
         "git-info": "node src/gitInfo.js",
+        "check": "tsc --noEmit",
         "start": "npm run git-info && react-app-rewired start",
         "build": "npm run git-info -- --prod && react-app-rewired build",
         "test": "npm run git-info && react-app-rewired test",
