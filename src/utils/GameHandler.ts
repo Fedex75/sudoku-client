@@ -91,20 +91,14 @@ class GameHandler {
     }
 
     createNewGame(mode?: GameModeName, difficulty?: DifficultyName): Board | undefined {
-        console.log(mode, difficulty);
-
         if (!mode) {
             mode = this.recommendations.newGame.mode;
             difficulty = this.recommendations.newGame.difficulty;
-            console.log('Set difficulty to', difficulty);
         }
 
         if (!mode) return;
 
-        if (!difficulty) {
-            difficulty = this.recommendations.perMode[mode];
-            console.log('Set difficulty to', difficulty);
-        }
+        if (!difficulty) difficulty = this.recommendations.perMode[mode];
         if (!difficulty) return;
 
         if (!this.missions[mode]) return;
